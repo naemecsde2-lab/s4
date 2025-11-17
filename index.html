@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLeaf Tech Solutions</title>
+<style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenLeaf Tech Solutions</title>
+<style>
+/* ---------------- Reset ---------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* ---------------- Colors ---------------- */
+:root {
+  --primary: #0b3d2f; /* deep green */
+  --secondary: #a3d9a5; /* light green */
+  --accent: #ffffff; /* white */
+  --highlight: #28a745; /* bright green accent */
+  --footer-bg: #072a1b; /* very dark green */
+}
+
+/* ---------------- Body ---------------- */
+body {
+  background: #eaf5ea;
+  color: var(--primary);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* ---------------- Header ---------------- */
+header {
+  background: var(--primary);
+  color: var(--accent);
+  padding: 20px 50px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  animation: fadeInDown 1s ease;
+}
+
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+header nav ul li a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+header nav ul li a:hover {
+  color: var(--highlight);
+  transform: scale(1.1);
+}
+
+/* ---------------- Hero Section ---------------- */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 90vh;
+  background: linear-gradient(135deg, #0b3d2f, #a3d9a5);
+  color: var(--accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: slideInLeft 1.2s ease forwards;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  animation: slideInRight 1.5s ease forwards;
+}
+
+/* Floating shapes in hero */
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: float 6s ease-in-out infinite;
+}
+
+/* ---------------- Services Section ---------------- */
+.services {
+  padding: 60px 30px;
+  text-align: center;
+  background: #eaf5ea;
+}
+
+.services h2 {
+  margin-bottom: 50px;
+  color: var(--primary);
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--highlight), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Service cards with hover animation */
+.service-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.service-card {
+  background: linear-gradient(135deg, var(--secondary), #d0f0c0);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 280px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.service-card:hover {
+  transform: translateY(-15px) rotate(1deg);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.service-card img {
+  width: 70px;
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.service-card h3 {
+  margin-bottom: 15px;
+}
+
+.service-card p {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+/* ---------------- Projects Section ---------------- */
+.projects {
+  background: #d0f0c0;
+  padding: 60px 30px;
+}
+
+.projects h2 {
+  text-align: center;
+  margin-bottom: 50px;
+  color: var(--primary);
+  font-size: 2.5rem;
+}
+
+/* Grid for projects with overlay */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 35px;
+}
+
+.project-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.project-card:hover img {
+  transform: scale(1.1);
+}
+
+.project-card .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 61, 47, 0.8);
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.project-card:hover .overlay {
+  opacity: 1;
+}
+
+.project-card .overlay h3 {
+  margin-bottom: 10px;
+}
+
+.project-card .overlay p {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------------- Testimonials Section ---------------- */
+.testimonials {
+  background: #a3d9a5;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  color: var(--primary);
+  margin-bottom: 50px;
+  font-size: 2.5rem;
+}
+
+/* Testimonial cards container */
+.testimonial-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.testimonial-card {
+  background: #f0fff0;
+  border-radius: 25px;
+  padding: 25px;
+  max-width: 280px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+}
+
+.testimonial-card img {
+  width: 80px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+  margin-bottom: 10px;
+}
+
+.testimonial-card p {
+  font-style: italic;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+/* ---------------- Additional Review Section ---------------- */
+.reviews {
+  background: #e0ffe0;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.reviews h2 {
+  color: var(--primary);
+  margin-bottom: 50px;
+  font-size: 2.5rem;
+}
+
+.review-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.review-card {
+  background: #f0fff0;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+}
+
+.review-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.review-card h4 {
+  margin-bottom: 5px;
+  color: var(--primary);
+}
+
+.review-card p {
+  font-size: 0.9rem;
+  color: var(--primary);
+  font-style: italic;
+}
+
+/* ---------------- Stats Section ---------------- */
+.stats {
+  background: #d0f0c0;
+  padding: 60px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  text-align: center;
+}
+
+.stat-card {
+  flex: 1 1 180px;
+  background: #e0ffe0;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  color: var(--highlight);
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---------------- Contact Section ---------------- */
+.contact {
+  background: var(--primary);
+  padding: 60px 30px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.contact h2 {
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.contact input, .contact textarea {
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+}
+
+.contact button {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  }
+footer {
+  background: linear-gradient(135deg, #0b3d2f, #0d5e42);
+  color: var(--accent);
+  padding: 50px 30px 20px;
+  font-size: 0.95rem;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-section {
+  flex: 1 1 250px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.footer-section:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer-section h3 {
+  margin-bottom: 15px;
+  color: var(--highlight);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.footer-section p, .footer-section a {
+  color: #d0f0c0;
+  text-decoration: none;
+  margin-bottom: 8px;
+  display: block;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  color: #a3d9a5;
+  font-size: 0.85rem;
+}
+
+/* Responsive Footer */
+@media (max-width: 900px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .footer-section {
+    width: 80%;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <nav>
+    <div class="logo"><h2>GreenLeaf Tech</h2></div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#stats">Stats</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section id="hero" class="hero">
+  <div>
+    <h1>Empowering Businesses with Green Technology</h1>
+    <p>GreenLeaf Tech delivers sustainable, innovative software solutions globally.</p>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <h2>Our Services</h2>
+  <div class="service-cards">
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/code.png"/>
+      <h3>Web Development</h3>
+      <p>Responsive and modern websites for businesses of all sizes.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/cloud.png"/>
+      <h3>Cloud Solutions</h3>
+      <p>Secure cloud deployment with real-time monitoring and scalability.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/artificial-intelligence.png"/>
+      <h3>AI & Automation</h3>
+      <p>AI-driven insights and process automation for smarter decisions.</p>
+    </div>
+    <div class="service-card">
+      <img src="https://img.icons8.com/dusk/64/000000/mobile.png"/>
+      <h3>Mobile Apps</h3>
+      <p>Innovative apps for Android & iOS that delight users.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="projects">
+  <h2>Recent Projects</h2>
+  <div class="project-grid">
+    <div class="project-card">
+      <img src="https://www.shutterstock.com/image-illustration/ecommerce-concept-present-by-green-260nw-111001781.jpg" alt="Project">
+      <div class="overlay">
+        <h3>Smart E-commerce</h3>
+        <p>AI-powered shopping experience with analytics dashboard.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://cdn.dribbble.com/userupload/44530327/file/e79e0865d67476358f41ff983c7cf207.png?resize=752x&vertical=center" alt="Project">
+      <div class="overlay">
+        <h3>Health Tracker App</h3>
+        <p>Monitor wellness metrics with real-time notifications.</p>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://thumbs.dreamstime.com/b/enterprise-resource-planning-man-holding-his-tablet-young-computer-outside-164687077.jpg" alt="Project">
+      <div class="overlay">
+        <h3>Cloud ERP</h3>
+        <p>Enterprise solution with scalable cloud architecture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials">
+  <h2>Client Testimonials</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+      <h3>David Green</h3>
+      <p>"GreenLeaf Tech’s solutions transformed our operations efficiently."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client">
+      <h3>Sarah Johnson</h3>
+      <p>"Their team delivered top-notch software solutions on time."</p>
+    </div>
+    <div class="testimonial-card">
+      <img src="https://randomuser.me/api/portraits/men/55.jpg" alt="Client">
+      <h3>Michael Lee</h3>
+      <p>"Highly recommend GreenLeaf Tech for innovative tech solutions."</p>
+    </div>
+  </div>
+</section>
+
+<!-- Additional Reviews -->
+<section class="reviews">
+  <h2>More Reviews</h2>
+  <div class="review-cards">
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Client">
+      <h4>Emma Watson</h4>
+      <p>"The AI integration they implemented saved us countless hours."</p>
+    </div>
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="Client">
+      <h4>James Miller</h4>
+      <p>"Professional, creative, and always available to assist."</p>
+    </div>
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Client">
+      <h4>Olivia Brown</h4>
+      <p>"Their cloud solutions are reliable and easy to scale."</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Section -->
+<section id="stats" class="stats">
+  <div class="stat-card">
+    <h3>150+</h3>
+    <p>Projects Completed</p>
+  </div>
+  <div class="stat-card">
+    <h3>120</h3>
+    <p>Satisfied Clients</p>
+  </div>
+  <div class="stat-card">
+    <h3>50+</h3>
+    <p>Expert Developers</p>
+  </div>
+  <div class="stat-card">
+    <h3>10</h3>
+    <p>Years in Business</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>Get in touch to discuss your software project or partnership opportunities.</p>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <input type="text" placeholder="Subject" required>
+    <textarea placeholder="Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-section">
+    <h3>About GreenLeaf Tech</h3>
+    <p>GreenLeaf Tech Solutions is a global software company delivering innovative, sustainable, and scalable technology solutions for businesses worldwide.</p>
+  </div>
+  <div class="footer-section">
+    <h3>Quick Links</h3>
+    <p><a href="#hero">Home</a></p>
+    <p><a href="#services">Services</a></p>
+    <p><a href="#projects">Projects</a></p>
+    <p><a href="#testimonials">Testimonials</a></p>
+    <p><a href="#contact">Contact</a></p>
+  </div>
+  <div class="footer-section">
+    <h3>Contact Info</h3>
+    <p>Email: info@greenleaftech.com</p>
+    <p>Phone: +1 234 567 890</p>
+    <p>Address: 123 Green St, Innovation City, USA</p>
+  </div>
+  <div class="footer-section">
+    <h3>Follow Us</h3>
+    <p><a href="#">LinkedIn</a></p>
+    <p><a href="#">Twitter</a></p>
+    <p><a href="#">Facebook</a></p>
+    <p><a href="#">Instagram</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
